@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareBridge - NGO Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ShareBridge</h1>
+        <p>NGO Dashboard</p>
+    </header>
+
+    <main>
+        <h2>Welcome to NGO Dashboard</h2>
+        <p>Manage donations and help people in need.</p>
+        <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Donations</h3>
+        <p id="totalCount">3</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Accepted Donations</h3>
+        <p id="acceptedCount">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Donations</h3>
+        <p id="pendingCount">3</p>
+    </div>
+
+</div>
+
+        [5:07 pm, 25/12/2026] Manyashree PR: }
+[5:10 pm, 25/12/2026] Manyashree PR: <section>
+    <h3>Available Donations</h3>
+
+    <div id="donationList" class="donation-container">
+        <p>Loading donations...</p>
+    </div>
+</section>
+    </main>
+   <script>
+
+function loadDonations() {
+
+    const donations = JSON.parse(
+        localStorage.getItem("sharebridge_donations") || "[]"
+    );
+
+    const donationList = document.getElementById("donationList");
+
+    donationList.innerHTML = "";
+
+    if (donations.length === 0) {
+        donationList.innerHTML =
+            "<p>No donations available yet.</p>";
+    }
+
+    donations.forEach(function(donation) {
+
+        const card = document.createElement("div");
+        card.className = "donation-card";
+
+        const title = document.createElement("h4");
+        title.textContent = donation.category + " Donation";
+
+        const item = document.createElement("p");
+        item.textContent = "Item: " + donation.item;
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "Quantity: " + donation.quantity;
+
+        const location = document.createElement("p");
+        location.textContent = "Location: " + donation.location;
+
+        const condition = document.createElement("p");
+        condition.textContent = "Condition: " + donation.condition;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + donation.status;
+
+        const button = document.createElement("button");
+
+        button.textContent =
+            donation.status === "Accepted"
+            ? "Accepted"
+            : "Accept Donation";
+
+        button.disabled = donation.status === "Accepted";
+
+        button.onclick = function() {
+
+            donation.status = "Accepted";
+
+            localStorage.setItem(
+                "sharebridge_donations",
+                JSON.stringify(donations)
+            );
+
+            localStorage.setItem(
+                "sharebridge_" + donation.id,
+                JSON.stringify(donation)
+            );
+
+            loadDonations();
+        };
+
+        card.appendChild(title);
+        card.appendChild(item);
+        card.appendChild(quantity);
+        card.appendChild(location);
+        card.appendChild(condition);
+        card.appendChild(status);
+        card.appendChild(button);
+
+        donationList.appendChild(card);
+
+    });
+
+    const total = donations.length;
+
+    const accepted = donations.filter(
+        d => d.status === "Accepted"
+    ).length;
+
+    const pending = total - accepted;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("acceptedCount").textContent = accepted;
+    document.getElementById("pendingCount").textContent = pending;
+}
+
+loadDonations();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Donation | ShareBridge</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f8f7;
+    color: #24434a;
+}
+
+nav {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #168b87;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e58b43;
+}
+
+nav a {
+    text-decoration: none;
+    color: #40545a;
+    margin-left: 18px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 55px auto;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718184;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #e1e9e7;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccdcd8;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+button {
+    background: #168b87;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 30px;
+    display: none;
+}
+
+.status {
+    background: #e4f5ef;
+    padding: 15px;
+    border-radius: 10px;
+    color: #168b63;
+    font-weight: bold;
+}
+
+.progress {
+    margin-top: 25px;
+    border-left: 3px solid #168b87;
+    padding-left: 22px;
+}
+
+.progress p {
+    margin-bottom: 25px;
+}
+
+footer {
+    text-align: center;
+    background: #104c54;
+    color: white;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    
+<nav>
+    <div class="logo">Share<span>Bridge</span></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="track.html">Track</a>
+        <a href="login.html">Login</a>
+    </div>
+</nav>
+
+</nav>
+
+<div class="container">
+
+<h1>Track Your Donation</h1>
+
+<p class="subtitle">
+Your kindness is making a difference.
+</p>
+
+<div class="card">
+
+<h3>Enter Donation ID</h3>
+
+<input type="text" id="donationId"
+placeholder="Example: SB001">
+
+<button onclick="trackDonation()">
+Track Donation
+</button>
+
+<div class="result" id="result">
+
+<h3>Donation Details</h3>
+
+<p id="item"></p>
+
+<div class="status" id="status"></div>
+
+<div class="progress" id="progressTimeline">
+</div>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+ShareBridge | Connecting Kindness, Creating Impact
+</footer>
+
+<script>
+
+function trackDonation() {
+
+    const id = document.getElementById("donationId")
+        .value.trim();
+
+    const savedDonation = localStorage.getItem(
+        "sharebridge_" + id
+    );
+
+    if (!savedDonation) {
+        alert("Donation not found. Please check your ID.");
+        document.getElementById("result").style.display = "none";
+        return;
+    }
+
+    const donation = JSON.parse(savedDonation);
+
+    document.getElementById("item").textContent =
+        "Item: " + donation.item +
+        " | Quantity: " + donation.quantity +
+        " | Category: " + donation.category;
+
+    document.getElementById("status").textContent =
+        "Status: " + donation.status;
+        const stages = [
+    "Donation Listed",
+    "Accepted by NGO",
+    "Pickup Scheduled",
+    "Delivered"
+];
+
+const currentStage = stages.indexOf(donation.status);
+
+const timeline = document.getElementById("progressTimeline");
+
+timeline.innerHTML = "";
+
+stages.forEach(function(stage, index) {
+
+    const p = document.createElement("p");
+
+    if (index <= currentStage) {
+        p.textContent = "✓ " + stage;
+        p.style.color = "#168b63";
+    } else {
+        p.textContent = "○ " + stage;
+        p.style.color = "#999";
+    }
+
+    timeline.appendChild(p);
+
+});
+
+    document.getElementById("result").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

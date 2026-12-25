@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShareBridge | NGO Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f6f5;
+    color: #29454b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #104c54;
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #ed9a54;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    margin: 7px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #168b87;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 26px;
+}
+
+.verified {
+    background: #d5f3e4;
+    color: #168b63;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+button {
+    background: #168b87;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #e2eae8;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #168b87;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: #718184;
+    font-size: 13px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    box-shadow: 0 2px 10px #e2eae8;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 8px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f0;
+}
+
+th {
+    color: #718184;
+}
+
+.status {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.new {
+    background: #fce5d3;
+    color: #bd6934;
+}
+
+.pickup {
+    background: #dcecff;
+    color: #3475b9;
+}
+
+.delivered {
+    background: #d8f3e4;
+    color: #25804c;
+}
+
+.urgent-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f0;
+    font-size: 14px;
+}
+
+.high {
+    color: #c44a35;
+    font-weight: bold;
+}
+
+.medium {
+    color: #d28a34;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.actions button {
+    padding: 9px 13px;
+    font-size: 12px;
+    background: white;
+    color: #168b87;
+    border: 1px solid #168b87;
+}
+
+.actions button:hover {
+    background: #168b87;
+    color: white;
+}
+
+footer {
+    margin-top: 15px;
+    color: #849394;
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .sidebar {
+        width: 145px;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+
+<aside class="sidebar">
+
+<div class="logo">Share<span>Bridge</span></div>
+
+<a href="index.html">⌂ Home</a>
+<a href="donate.html">↓ Donate</a>
+<a href="ngos.html" class="active">▣ Dashboard</a>
+<a href="track.html">✓ Track Donations</a>
+<a href="login.html">⚙ Login / Register</a>
+
+</aside>
+
+
+<main class="main">
+
+<div class="header">
+<div>
+<h1>Hope Meals Trust <span class="verified">✔ Verified NGO</span></h1>
+</div>
+
+<button onclick="alert('Demo: Post a new need')">
++ Post new need
+</button>
+</div>
+
+<section class="stats">
+
+<div class="stat-card">
+<h2>42</h2>
+<p>Open needs</p>
+</div>
+
+<div class="stat-card">
+<h2>18</h2>
+<p>Offers matched</p>
+</div>
+
+<div class="stat-card">
+<h2>7</h2>
+<p>Pickups today</p>
+</div>
+
+<div class="stat-card">
+<h2>96</h2>
+<p>Delivered</p>
+</div>
+
+</section>
+
+<section class="content">
+
+<div class="panel" id="incoming">
+
+<h2>Incoming Donations</h2>
+
+<table>
+<thead>
+<tr>
+<th>ITEM</th>
+<th>QTY</th>
+<th>DONOR AREA</th>
+<th>STATUS</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Cooked meals</td>
+<td>40</td>
+<td>Vijayanagar</td>
+<td><span class="status new">New</span></td>
+</tr>
+
+<tr>
+<td>Winter clothes</td>
+<td>25</td>
+<td>Hebbal</td>
+<td><span class="status pickup">Pickup set</span></td>
+</tr>
+
+<tr>
+<td>School books</td>
+<td>60</td>
+<td>Kuvempunagar</td>
+<td><span class="status delivered">Delivered</span></td>
+</tr>
+
+<tr>
+<td>Stationery kits</td>
+<td>30</td>
+<td>Gokulam</td>
+<td><span class="status delivered">Matched</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="actions">
+<button onclick="alert('Demo: Donation accepted')">Accept</button>
+<button onclick="alert('Demo: Pickup scheduling')">Schedule pickup</button>
+<button onclick="alert('Demo: Upload proof')">Upload proof</button>
+</div>
+
+</div>
+
+<div class="panel" id="needs">
+
+<h2>Our Urgent Needs</h2>
+
+<div class="urgent-item">
+🍚 Meals for 60
+<span class="high">High</span>
+</div>
+
+<div class="urgent-item">
+✏️ Stationery kits
+<span class="high">High</span>
+</div>
+
+<div class="urgent-item">
+📚 Class 8 books
+<span class="medium">Medium</span>
+</div>
+
+<div class="urgent-item">
+🧥 Blankets (25)
+<span class="medium">Medium</span>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Sample data for demonstration
+</footer>
+
+</main>
+</div>
+
+
+const heading = document.createElement("h2");
+heading.textContent = "Live Donations";
+section.appendChild(heading);
+
+if (donations.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No donations have been submitted yet.";
+    section.appendChild(message);
+} else {
+    const table = document.createElement("table");
+    table.style.cssText =<script>
+
+function loadDonations() {
+
+    const donations = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+
+        const key = localStorage.key(i);
+
+        if (key && key.startsWith("sharebridge_")) {
+
+            const donation = JSON.parse(
+                localStorage.getItem(key)
+            );
+
+            donations.push(donation);
+        }
+    }
+
+    const oldSection = document.getElementById("liveDonations");
+
+    if (oldSection) oldSection.remove();
+
+    const section = document.createElement("section");
+
+    section.id = "liveDonations";
+    section.style.cssText =
+        "padding:25px;margin:25px 0;background:white;border-radius:12px;";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Live Donation Management";
+
+    section.appendChild(heading);
+
+    if (donations.length === 0) {
+
+        section.appendChild(
+            document.createTextNode("No donations available yet.")
+        );
+
+    } else {
+
+        const table = document.createElement("table");
+
+        table.style.width = "100%";
+
+        const headers = [
+            "Item",
+            "Quantity",
+            "Location",
+            "Status",
+            "Update Status"
+        ];
+
+        const headerRow = document.createElement("tr");
+
+        headers.forEach(function(text) {
+
+            const th = document.createElement("th");
+            th.textContent = text;
+            headerRow.appendChild(th);
+
+        });
+
+        table.appendChild(headerRow);
+
+        donations.forEach(function(donation) {
+
+            const row = document.createElement("tr");
+
+            [
+                donation.item,
+                donation.quantity,
+                donation.location,
+                donation.status
+            ].forEach(function(value) {
+
+                const td = document.createElement("td");
+                td.textContent = value || "-";
+                row.appendChild(td);
+
+            });
+
+            const actionCell = document.createElement("td");
+
+            const select = document.createElement("select");
+
+            [
+                "Donation Listed",
+                "Accepted by NGO",
+                "Pickup Scheduled",
+                "Delivered"
+            ].forEach(function(status) {
+
+                const option = document.createElement("option");
+
+                option.value = status;
+                option.textContent = status;
+
+                if (status === donation.status) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+
+            });
+
+            const button = document.createElement("button");
+
+            button.textContent = "Save";
+
+            button.onclick = function() {
+
+                donation.status = select.value;
+
+                localStorage.setItem(
+                    "sharebridge_" + donation.id,
+                    JSON.stringify(donation)
+                );
+
+                alert("Donation status updated!");
+
+                <script>
+
+function loadDonations() {
+
+    const donations = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+
+        const key = localStorage.key(i);
+
+        if (key && key.startsWith("sharebridge_")) {
+
+            const donation = JSON.parse(
+                localStorage.getItem(key)
+            );
+
+            donations.push(donation);
+        }
+    }
+
+    const oldSection = document.getElementById("liveDonations");
+
+    if (oldSection) oldSection.remove();
+
+    const section = document.createElement("section");
+
+    section.id = "liveDonations";
+
+    section.style.cssText =
+        "padding:25px;margin:25px 0;background:white;border-radius:12px;";
+
+    const heading = document.createElement("h2");
+
+    heading.textContent = "Donation & Pickup Management";
+
+    section.appendChild(heading);
+
+    donations.forEach(function(donation) {
+
+        const card = document.createElement("div");
+
+        card.style.cssText =
+            "padding:18px;margin:15px 0;border:1px solid #ddd;border-radius:10px;";
+
+        const title = document.createElement("h3");
+
+        title.textContent = donation.item;
+
+        card.appendChild(title);
+
+        const details = document.createElement("p");
+
+        details.textContent =
+            "Quantity: " + donation.quantity +
+            " | Location: " + donation.location;
+
+        card.appendChild(details);
+
+        const status = document.createElement("p");
+
+        status.textContent = "Current Status: " + donation.status;
+
+        card.appendChild(status);
+
+        const select = document.createElement("select");
+
+        select.style.cssText =
+            "padding:10px;margin:10px 0;width:100%;";
+
+        [
+            "Donation Listed",
+            "Accepted by NGO",
+            "Pickup Scheduled",
+            "Delivered"
+        ].forEach(function(value) {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = value;
+
+            if (donation.status === value) {
+                option.selected = true;
+            }
+
+            select.appendChild(option);
+
+        });
+
+        card.appendChild(select);
+
+        const dateLabel = document.createElement("p");
+
+        dateLabel.textContent = "Pickup Date";
+
+        card.appendChild(dateLabel);
+
+        const date = document.createElement("input");
+
+        date.type = "date";
+        date.value = donation.pickupDate || "";
+        date.style.cssText = "padding:10px;width:100%;";
+
+        card.appendChild(date);
+
+        const timeLabel = document.createElement("p");
+
+        timeLabel.textContent = "Pickup Time";
+
+        card.appendChild(timeLabel);
+
+        const time = document.createElement("input");
+
+        time.type = "time";
+        time.value = donation.pickupTime || "";
+        time.style.cssText = "padding:10px;width:100%;";
+
+        card.appendChild(time);
+
+        const button = document.createElement("button");
+
+        button.textContent = "Save Pickup Details";
+
+        button.style.cssText =
+            "padding:12px 20px;margin-top:15px;background:#168b87;color:white;border:0;border-radius:20px;cursor:pointer;";
+
+        button.onclick = function() {
+
+            if (select.value === "Pickup Scheduled" &&
+                (!date.value || !time.value)) {
+
+                alert("Please select pickup date and time.");
+
+                return;
+            }
+
+            donation.status = select.value;
+            donation.pickupDate = date.value;
+            donation.pickupTime = time.value;
+
+            localStorage.setItem(
+                "sharebridge_" + donation.id,
+                JSON.stringify(donation)
+            );
+
+            alert("Donation and pickup details saved!");
+
+            loadDonations();
+
+        };
+
+        card.appendChild(button);
+
+        section.appendChild(card);
+
+    });
+
+    if (donations.length === 0) {
+
+        section.appendChild(
+            document.createTextNode("No donations available yet.")
+        );
+
+    }
+
+    document.querySelector("main").appendChild(section);
+
+}
+
+loadDonations();
+
+</script>
+</script>
+
+</body>
+</html>

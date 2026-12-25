@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareBridge | Give with Confidence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7faf9;
+            color: #24434a;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #168b87;
+        }
+
+        .logo span {
+            color: #e58b43;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #40545a;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .login {
+            background: #168b87;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        /* Main section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 75px 8%;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .tagline {
+            color: #dc974d;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 43px;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            color: #687d80;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #168b87;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 25px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #168b87;
+            border: 2px solid #168b87;
+        }
+
+        /* Illustration */
+        .illustration {
+            flex: 1;
+            background: #e5f4f1;
+            border-radius: 25px;
+            padding: 45px 20px;
+            text-align: center;
+            font-size: 65px;
+        }
+
+        .bridge {
+            font-size: 25px;
+            color: #168b87;
+            margin: 15px;
+        }
+
+        .houses {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .houses p {
+            font-size: 15px;
+            color: #536c70;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 8% 50px;
+        }
+
+        .step-card {
+            background: white;
+            border: 1px solid #e0eae7;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 3px 12px #e8eeee;
+        }
+
+        .step-card small {
+            color: #dc974d;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            margin: 10px 0;
+        }
+
+        .step-card p {
+            color: #718184;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #104c54;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 6%;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .illustration {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        
+<nav>
+    <div class="logo">Share<span>Bridge</span></div>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="track.html">Track</a>
+        <a href="login.html" class="login">Login / Register</a>
+    </div>
+</nav>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <div class="tagline">
+                DONORS & NGOs ↔ PEOPLE IN NEED
+            </div>
+
+           <h1>Give What You Can. Change Someone's Life.</h1>
+
+           <p>ShareBridge connects generous donors with trusted NGOs to make donating simple, meaningful, and impactful. Together, we can build a better tomorrow.</p>
+
+            <a href="donate.html" class="btn">
+                Donate an item
+            </a>
+
+            <a href="ngos.html" class="btn btn-outline">
+                I represent an NGO
+            </a>
+
+        </div>
+
+        <div class="illustration">
+
+            <div class="houses">
+                <div>🏠</div>
+                <div>🏡</div>
+            </div>
+
+            <div class="bridge">
+                ━━━━━ ❤️ ━━━━━
+            </div>
+
+            <p>Donor ↔ NGO</p>
+
+        </div>
+
+    </section>
+    <section class="features">
+    <h2>How ShareBridge Works</h2>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>❤️ Donate</h3>
+            <p>Share useful items with people who need them.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤝 Connect</h3>
+            <p>Connect donors with NGOs and organizations.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🌍 Make an Impact</h3>
+            <p>Give unused items a new purpose and reduce waste.</p>
+        </div>
+    </div>
+</section>
+<section class="about">
+    <h2>About ShareBridge</h2>
+    <p>
+        ShareBridge is a donation platform designed to connect
+        generous donors with NGOs and organizations.
+        It helps people donate useful items such as books,
+        clothes, food and stationery, giving them a new purpose.
+    </p>
+    <h3>Our Mission</h3>
+    <p>
+        To make sharing simple, reduce waste and create
+        a positive impact in society.
+    </p>
+</section>
+
+    <section class="steps" id="steps">
+
+        <div class="step-card">
+            <small>STEP 1</small>
+            <h3>List</h3>
+            <p>Add item, quantity, condition and location.</p>
+        </div>
+
+        <div class="step-card">
+            <small>STEP 2</small>
+            <h3>Match</h3>
+            <p>Pick a verified NGO that needs your donation.</p>
+        </div>
+
+        <div class="step-card">
+            <small>STEP 3</small>
+            <h3>Track</h3>
+            <p>Get pickup updates and a donation receipt.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>ShareBridge | Connecting Kindness, Creating Impact</p>
+    </footer>
+    <footer class="site-footer">
+    <h3>ShareBridge</h3>
+    <p>Connecting kindness with those who need it.</p>
+    <p>Give More. Waste Less. Make a Difference.</p>
+    <small>© 2026 ShareBridge. Student Project.</small>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate an Item | ShareBridge</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f7;
+    color: #24434a;
+}
+
+nav {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.logo {
+    color: #168b87;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e58b43;
+}
+
+nav a {
+    text-decoration: none;
+    color: #40545a;
+    margin-left: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.form-box, .ngo-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #e1e9e7;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #547078;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccdcd8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.categories label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #cbdedb;
+    border-radius: 20px;
+    padding: 9px 12px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.categories input {
+    width: auto;
+}
+
+button {
+    background: #168b87;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+.ngo-card {
+    border: 1px solid #dce9e6;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #fbfefd;
+}
+
+.ngo-card h3 {
+    margin-bottom: 10px;
+}
+
+.verified {
+    color: #168b63;
+    font-size: 12px;
+}
+
+.need {
+    display: inline-block;
+    background: #fce3d5;
+    color: #b65332;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    background: #104c54;
+    color: white;
+    padding: 20px;
+}
+
+@media(max-width: 750px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    
+<nav>
+    <div class="logo">Share<span>Bridge</span></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="track.html">Track</a>
+        <a href="login.html">Login</a>
+    </div>
+</nav>
+
+</nav>
+
+<div class="container">
+
+<h1>List a Donation</h1>
+
+<div class="content">
+
+<div class="form-box">
+
+<h2>Donation Details</h2>
+
+<form id="donationForm">
+
+<label>Category</label>
+
+<div class="categories">
+<label><input type="radio" name="category" value="Clothes" required> 👕 Clothes</label>
+<label><input type="radio" name="category" value="Food"> 🍚 Food</label>
+<label><input type="radio" name="category" value="Books"> 📚 Books</label>
+<label><input type="radio" name="category" value="Stationery"> ✏️ Stationery</label>
+<label><input type="radio" name="category" value="Gadgets"> 💻 Gadgets</label>
+</div>
+
+<label>Item Name</label>
+<input type="text" id="item" placeholder="Example: Winter jackets" required>
+
+<label>Quantity</label>
+<input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+
+<label>Condition</label>
+<select id="condition" required>
+<option value="">Select condition</option>
+<option>New</option>
+<option>Good, washed</option>
+<option>Usable</option>
+</select>
+
+<label>Pickup Area</label>
+<input type="text" id="location" placeholder="Example: Mysuru" required>
+
+<label>Description</label>
+<textarea id="description" placeholder="Describe your donation"></textarea>
+
+<label>Upload Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<button type="submit">Submit Donation</button>
+
+<p id="message" style="margin-top:15px;"></p>
+
+</form>
+</div>
+
+<div class="ngo-box">
+
+<h2>Suggested NGOs</h2>
+<p style="color:#718184; margin-bottom:20px;">
+Sample NGO suggestions for demonstration.
+</p>
+
+<div class="ngo-card">
+<h3>Warm Hearts Shelter</h3>
+<span class="verified">✔ Verified NGO</span>
+<p>Needs: Winter jackets, blankets</p>
+<span class="need">High need</span>
+</div>
+
+<div class="ngo-card">
+<h3>Asha Children's Home</h3>
+<span class="verified">✔ Verified NGO</span>
+<p>Needs: Clothes for children</p>
+<span class="need">Medium need</span>
+</div>
+
+<div class="ngo-card">
+<h3>Seva Foundation</h3>
+<span class="verified">✔ Verified NGO</span>
+<p>Needs: Blankets, sweaters</p>
+<span class="need">Low need</span>
+</div>
+
+</div>
+</div>
+</div>
+
+<footer>
+ShareBridge | Connecting Kindness, Creating Impact
+</footer>
+
+<script>
+
+document.getElementById("donationForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const category = document.querySelector(
+        'input[name="category"]:checked'
+    ).value;
+
+    const donation = {
+        id: "SB" + Date.now(),
+        category: category,
+        item: document.getElementById("item").value,
+        quantity: document.getElementById("quantity").value,
+        condition: document.getElementById("condition").value,
+        location: document.getElementById("location").value,
+        description: document.getElementById("description").value,
+        status: "Donation Listed"
+    };
+
+    localStorage.setItem(
+        "sharebridge_" + donation.id,
+        JSON.stringify(donation)
+    );
+    // Save donation in common donation list
+
+const donations = JSON.parse(
+    localStorage.getItem("sharebridge_donations") || "[]"
+);
+
+donations.push(donation);
+
+localStorage.setItem(
+    "sharebridge_donations",
+    JSON.stringify(donations)
+);
+
+    document.getElementById("message").textContent =
+        "Donation submitted! Your ID is: " + donation.id +
+        ". Save this ID to track your donation.";
+
+    this.reset();
+});
+
+
+</script>
+
+</body>
+</html>
